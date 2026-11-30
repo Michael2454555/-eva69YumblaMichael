@@ -1,4 +1,4 @@
-import { vehiculoRepository } from '/repositories/vehiculoRepository.js';
+import { vehiculoRepository } from '../repositories/VehiculoRepository.js';
 
 function calcularImpuesto(valorComercial, fabricacion, marca) {
   let impuesto = valorComercial * 0.025;
@@ -36,7 +36,9 @@ export const vehiculoService = {
     const valorComercial = Number(data.valor_comercial);
 
     if (!placa || placa.length < 4 || placa[3] !== '-') {
-      const error = new Error('La placa debe contener un guion en la cuarta posición.');
+      const error = new Error(
+        'La placa debe contener un guion en la cuarta posición.'
+      );
       error.status = 400;
       throw error;
     }
@@ -54,13 +56,17 @@ export const vehiculoService = {
     }
 
     if (!Number.isInteger(fabricacion) || fabricacion <= 0) {
-      const error = new Error('El año de fabricación debe ser un entero válido.');
+      const error = new Error(
+        'El año de fabricación debe ser un entero válido.'
+      );
       error.status = 400;
       throw error;
     }
 
     if (Number.isNaN(valorComercial) || valorComercial < 0) {
-      const error = new Error('El valor comercial debe ser un número no negativo.');
+      const error = new Error(
+        'El valor comercial debe ser un número no negativo.'
+      );
       error.status = 400;
       throw error;
     }
@@ -73,7 +79,11 @@ export const vehiculoService = {
     }
 
     const impuesto = calcularImpuesto(valorComercial, fabricacion, marca);
-    const codigo_revision = generarCodigoRevision(placa, propietario, fabricacion);
+    const codigo_revision = generarCodigoRevision(
+      placa,
+      propietario,
+      fabricacion
+    );
 
     return vehiculoRepository.create({
       placa,
